@@ -34,7 +34,7 @@ jobs:
     runs-on: ${{ matrix.os }}-latest
     steps:
     - name: Harden Runner
-      uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab
+      uses: step-security/harden-runner@2729a7c62761011636927c1fdd6ae297c79cf96c
       with:
         egress-policy: audit
     - name: Checkout repository
@@ -49,7 +49,7 @@ jobs:
       run: sudo apt-get install -y libnuma-dev
     - name: Initialize CodeQL
       if: ${{ (matrix.os == 'ubuntu') && (matrix.arch == 'x64') && (matrix.link == 'shared') }}
-      uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3
+      uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
       with:
         languages: c-cpp
         build-mode: manual
@@ -66,7 +66,7 @@ jobs:
       run: ./build.ps1 -Arch ${{ matrix.arch }} -Tls ${{ matrix.tls }} -Link ${{ matrix.link }} -Install -BuildInstaller -Debug
     - name: Perform CodeQL Analysis
       if: ${{ (matrix.os == 'ubuntu') && (matrix.arch == 'x64') && (matrix.link == 'shared') }}
-      uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3
+      uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
       with:
         category: "/language:c-cpp"
         output: sarif-results
@@ -82,7 +82,7 @@ jobs:
         output: sarif-results/cpp.sarif
     - name: Upload SARIF
       if: ${{ (matrix.os == 'ubuntu') && (matrix.arch == 'x64') && (matrix.link == 'shared') }}
-      uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3
+      uses: github/codeql-action/upload-sarif@536ab0cf61cdc964bbc218ac93b5274e7c297b2c
       with:
         sarif_file: sarif-results/cpp.sarif
     - name: Upload SARIF to Artifacts
